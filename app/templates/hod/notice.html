@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="custom-card">
+    <h5 class="mb-3">{{ title }}</h5>
+    <p class="mb-4">{{ message }}</p>
+    <a href="/hod/registrations" class="btn btn-outline-secondary">Back to registrations</a>
+</div>
+{% endblock %}

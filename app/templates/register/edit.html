@@ -1,0 +1,23 @@
+{% extends "base_public.html" %}
+{% block title %}Update application | GIST SMS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow register-card">
+                <div class="card-body p-4 p-lg-5">
+                    <span class="eyebrow">Sent back for correction</span>
+                    <h2 class="fw-bold navy-text">Update your application</h2>
+                    <p class="text-muted mb-4">
+                        Application <strong>{{ reference_no }}</strong> was sent back by the HOD.
+                        Fix the details below and resubmit it.
+                    </p>
+
+                    {% include "register/_form.html" %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

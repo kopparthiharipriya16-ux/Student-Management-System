@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Approval complete{% endblock %}
+{% block page_title %}Approval complete{% endblock %}
+
+{% block content %}
+<div class="alert alert-success fs-5">
+    {{ registration.full_name }} is now a student of {{ department.name }}
+</div>
+
+{% if warning %}
+<div class="alert alert-warning">
+    {{ warning }}
+</div>
+{% endif %}
+
+<div class="custom-card mb-4">
+    <h5 class="mb-4">Student account</h5>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="kpi-number">{{ roll_number }}</div>
+            <div class="kpi-label">Roll number</div>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small">Login username</div>
+            <div class="fs-5 fw-bold">{{ student_user.username }}</div>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small">Temporary password</div>
+            <div class="fs-5 fw-bold">{{ temporary_password }}</div>
+            <div class="form-text">Shown only once. The student must change it at first login.</div>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small">Section</div>
+            <div class="fs-5">{{ section_name }}</div>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small">Mentor group</div>
+            <div class="fs-5">{{ mentor_group_name or 'Not assigned' }}</div>
+        </div>
+        <div class="col-md-6">
+            <div class="text-muted small">Mentor</div>
+            <div class="fs-5">{{ mentor_name or 'Not assigned' }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="custom-card">
+    <h5 class="mb-3">How the roll number is built</h5>
+    <div class="row g-3 text-center">
+        <div class="col-md-4">
+            <div class="kpi-number">{{ year_part }}</div>
+            <div class="kpi-label">Admission year ({{ admission_year }})</div>
+        </div>
+        <div class="col-md-4">
+            <div class="kpi-number">{{ branch_code }}</div>
+            <div class="kpi-label">Branch code</div>
+        </div>
+        <div class="col-md-4">
+            <div class="kpi-number">{{ serial_part }}</div>
+            <div class="kpi-label">Serial within branch and year</div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="/hod/registrations" class="btn btn-outline-secondary">Back to registrations</a>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Registrations{% endblock %}
+{% block page_title %}Registrations{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ kpis.pending }}</div>
+            <div class="kpi-label">Pending</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ kpis.approved }} <span class="fs-6 text-muted">/ {{ kpis.intake }}</span></div>
+            <div class="kpi-label">Approved this year · intake {{ kpis.intake }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ kpis.correction }}</div>
+            <div class="kpi-label">Sent back</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ kpis.rejected }}</div>
+            <div class="kpi-label">Rejected</div>
+        </div>
+    </div>
+</div>
+
+<div class="custom-card">
+    <ul class="nav nav-tabs mb-3">
+        {% for key, label in filters %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if active_status == key }}" href="/hod/registrations?status={{ key }}">
+                {{ label }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% if registrations %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Name</th>
+                    <th>Quota</th>
+                    <th>Rank</th>
+                    <th>Inter %</th>
+                    <th>Documents</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td><a href="/hod/registrations/{{ registration.id }}" class="text-decoration-none">{{ registration.reference_no }}</a></td>
+                    <td>{{ registration.full_name }}</td>
+                    <td>{{ registration.quota }}</td>
+                    <td>{{ registration.entrance_rank if registration.entrance_rank is not none else '—' }}</td>
+                    <td>{{ registration.inter_percent }}</td>
+                    <td>{{ document_count(registration) }}/3</td>
+                    <td>
+                        <span class="status-pill status-{{ registration.status.value }}">
+                            {{ 'Sent back' if registration.status.value == 'correction' else registration.status.value|capitalize }}
+                        </span>
+                    </td>
+                    <td><a href="/hod/registrations/{{ registration.id }}" class="btn btn-sm btn-outline-primary">Review</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No registrations in this view.</p>
+    {% endif %}
+</div>
+{% endblock %}

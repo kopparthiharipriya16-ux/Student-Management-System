@@ -1,0 +1,516 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+:root {
+    --navy: #0B2150;
+    --gold: #C9A227;
+    --white: #FFFFFF;
+    --light-bg: #F4F6FA;
+    --text-dark: #263238;
+    --border-color: #E5E7EB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+
+/* =================================
+   DASHBOARD LAYOUT
+================================= */
+
+.dashboard-body {
+    background: var(--light-bg);
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--navy);
+    color: var(--white);
+    padding: 24px 16px;
+}
+
+.sidebar-brand {
+    padding: 8px 12px 16px;
+}
+
+.sidebar-brand h4 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand small {
+    color: #CBD5E1;
+    font-size: 12px;
+}
+
+.sidebar-divider {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 12px 0 24px;
+}
+
+.sidebar-heading {
+    color: #AAB7CF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #E2E8F0;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+}
+
+
+/* =================================
+   MAIN SECTION
+================================= */
+
+.main-section {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =================================
+   TOPBAR
+================================= */
+
+.topbar {
+    min-height: 75px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    gap: 16px;
+}
+
+.page-heading {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.role-badge {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.logout-link {
+    color: #DC3545;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   CONTENT AREA
+================================= */
+
+.content-area {
+    padding: 28px;
+    flex: 1;
+}
+
+
+/* =================================
+   CARDS
+================================= */
+
+.custom-card,
+.dashboard-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(11, 33, 80, 0.04);
+}
+
+.custom-card h5,
+.dashboard-card h5 {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+
+/* =================================
+   KPI NUMBERS
+================================= */
+
+.kpi-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: #64748B;
+    margin-top: 8px;
+}
+
+
+/* =================================
+   STATUS PILLS
+================================= */
+
+.status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.status-approved {
+    background: #D1E7DD;
+    color: #0F5132;
+}
+
+.status-rejected {
+    background: #F8D7DA;
+    color: #842029;
+}
+
+.status-correction {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.small-kpi {
+    font-size: 1.35rem;
+}
+
+.menu-badge {
+    float: right;
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 12px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.sidebar-link.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.menu-soon {
+    display: block;
+    font-size: 10px;
+    color: #AAB7CF;
+    letter-spacing: 0.05em;
+}
+
+.chart-bar-track {
+    background: #E9EEF6;
+    border-radius: 8px;
+    height: 12px;
+    overflow: hidden;
+}
+
+.chart-bar-fill {
+    background: var(--navy);
+    height: 100%;
+    border-radius: 8px;
+}
+
+
+/* =================================
+   STUDENT ATTENDANCE
+================================= */
+
+.att-chart-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.att-chart-label {
+    flex: 0 0 150px;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.att-chart-value {
+    flex: 0 0 44px;
+    font-size: 12px;
+    text-align: right;
+}
+
+.att-bar-track {
+    position: relative;
+    flex: 1;
+    height: 14px;
+    border-radius: 6px;
+    background: #E9EEF6;
+}
+
+.att-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+}
+
+.att-bar-75 {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: 75%;
+    width: 2px;
+    background: #6B7280;
+}
+
+.att-bar-guide {
+    background: repeating-linear-gradient(
+        to right,
+        #CBD5E1 0, #CBD5E1 4px, transparent 4px, transparent 8px
+    );
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-head {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6B7280;
+    text-align: center;
+    padding-bottom: 4px;
+}
+
+.calendar-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.calendar-cell small {
+    font-size: 9px;
+    line-height: 1;
+}
+
+.calendar-cell.cal-empty {
+    background: transparent;
+}
+
+.cal-green { background: #D1E7DD; color: #0F5132; }
+.cal-amber { background: #FFF3CD; color: #664D03; }
+.cal-red { background: #F8D7DA; color: #842029; }
+.cal-grey { background: #ECEFF3; color: #8A94A6; }
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 11px;
+    color: #6B7280;
+}
+
+.calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cal-legend {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+
+/* =================================
+   PUBLIC PAGES
+================================= */
+
+.public-body {
+    background: var(--light-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.public-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.public-brand h2 {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.public-brand p {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.public-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(11, 33, 80, 0.08);
+}
+
+.public-footer {
+    color: #64748B;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 18px 10px;
+    }
+
+    .topbar {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+    }
+
+    .content-area {
+        padding: 16px;
+    }
+
+    .topbar-user {
+        gap: 8px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-heading,
+    .sidebar-divider {
+        display: none;
+    }
+
+    .att-chart-label {
+        flex-basis: 78px;
+        font-size: 11px;
+    }
+
+    .att-chart-value {
+        flex-basis: 38px;
+        font-size: 11px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-cell {
+        min-height: 34px;
+        font-size: 11px;
+    }
+
+}

@@ -1,0 +1,22 @@
+{% extends "base_public.html" %}
+{% block title %}Register | GIST SMS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow register-card">
+                <div class="card-body p-4 p-lg-5">
+                    <span class="eyebrow">Admissions</span>
+                    <h2 class="fw-bold navy-text">New student registration</h2>
+                    <p class="text-muted mb-4">
+                        Complete the four steps below. You do not need an account to apply.
+                    </p>
+
+                    {% include "register/_form.html" %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

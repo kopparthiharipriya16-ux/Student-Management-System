@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Student dashboard{% endblock %}
+{% block page_title %}Student dashboard{% endblock %}
+
+{% block content %}
+{% if not student %}
+<div class="alert alert-info">No student record is linked to your login yet.</div>
+{% else %}
+<h4 class="mb-4">Welcome, {{ first_name }}</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ student.roll_number }}</div>
+            <div class="kpi-label">
+                {{ department.code if department else 'Branch' }}
+                {% if section %} · Section {{ section.name }}{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">
+                Year 1 / Sem 1
+            </div>
+            <div class="kpi-label">
+                {% if batch %}Batch {{ batch.start_year }} – {{ batch.end_year }}{% else %}Batch not assigned{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number small-kpi {% if attendance.is_good %}text-success{% else %}text-danger{% endif %}">
+                {{ attendance.percent_text }}%
+            </div>
+            <div class="kpi-label">
+                Attendance · <a href="/student/attendance">view details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number small-kpi">{{ status|capitalize }}</div>
+            <div class="kpi-label">Status</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="custom-card h-100">
+            <h5 class="mb-3">My details</h5>
+            <dl class="row mb-0">
+                <dt class="col-4">Name</dt><dd class="col-8">{{ student.full_name }}</dd>
+                <dt class="col-4">Branch</dt><dd class="col-8">{{ department.name if department else '-' }}</dd>
+                <dt class="col-4">Quota</dt><dd class="col-8">{{ student.quota }}</dd>
+                <dt class="col-4">Parent</dt><dd class="col-8">{{ student.parent_name }}</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="custom-card h-100">
+            <h5 class="mb-3">My mentor</h5>
+            {% if mentor %}
+            <dl class="row mb-0">
+                <dt class="col-4">Name</dt><dd class="col-8">{{ mentor.full_name }}</dd>
+                <dt class="col-4">Email</dt><dd class="col-8">{{ mentor.email }}</dd>
+                <dt class="col-4">Group</dt><dd class="col-8">{{ group.name if group else '-' }}</dd>
+            </dl>
+            {% else %}
+            <p class="text-muted mb-0">No mentor is assigned to you yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="custom-card">
+    <h5 class="mb-3">Latest notice</h5>
+    {% if notice %}
+    <h6 class="mb-1">{{ notice.title }}</h6>
+    <p class="text-muted mb-0">{{ notice.body }}</p>
+    {% else %}
+    <p class="text-muted mb-0">No notices yet.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

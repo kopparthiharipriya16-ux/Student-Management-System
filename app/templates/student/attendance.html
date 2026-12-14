@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block page_title %}My attendance{% endblock %}
+
+{% block content %}
+{% if error %}
+<div class="alert alert-warning">{{ error }}</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-lg-4">
+        <div class="custom-card h-100 text-center">
+            <div class="kpi-number {% if summary.is_good %}text-success{% else %}text-danger{% endif %}">
+                {{ summary.percent_text }}%
+            </div>
+            <div class="kpi-label">Overall attendance (present ÷ periods held)</div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-8">
+        <div class="custom-card h-100">
+            <div class="row text-center">
+                <div class="col-3"><div class="kpi-number small-kpi">{{ summary.held }}</div><div class="kpi-label">Held</div></div>
+                <div class="col-3"><div class="kpi-number small-kpi">{{ summary.present }}</div><div class="kpi-label">Present</div></div>
+                <div class="col-3"><div class="kpi-number small-kpi">{{ summary.late }}</div><div class="kpi-label">Late</div></div>
+                <div class="col-3"><div class="kpi-number small-kpi">{{ summary.absent }}</div><div class="kpi-label">Absent</div></div>
+            </div>
+            <p class="text-muted small mb-0 mt-3">
+                Late periods count as present. Your page is always up to date with
+                what your mentor has saved.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% if not summary.is_good %}
+<div class="alert alert-danger mb-4">
+    <strong>Your attendance is below 75%. You may not be eligible for exams. Please meet your mentor.</strong>
+</div>
+{% endif %}
+
+<div class="custom-card mb-4">
+    {% if summary.is_good %}
+    <p class="mb-0">
+        You can miss <strong>{{ summary.can_miss }}</strong> more period{{ '' if summary.can_miss == 1 else 's' }}
+        and still stay at 75% or above.
+    </p>
+    {% else %}
+    <p class="mb-0">
+        Attend <strong>{{ summary.streak_needed }}</strong> period{{ '' if summary.streak_needed == 1 else 's' }}
+        in a row to get back to 75%.
+    </p>
+    {% endif %}
+</div>
+
+<div class="custom-card mb-4">
+    <h5 class="mb-3">By subject · current semester</h5>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Subject</th>
+                    <th>Held</th>
+                    <th>Attended</th>
+                    <th>%</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in summary.subject_rows %}
+                <tr class="{% if row.at_risk %}table-danger{% endif %}">
+                    <td>{{ row.period }}</td>
+                    <td><strong>{{ row.name }}</strong><br><small class="text-muted">{{ row.code }}</small></td>
+                    <td>{{ row.held }}</td>
+                    <td>{{ row.attended }}</td>
+                    <td class="{% if row.at_risk %}text-danger fw-bold{% endif %}">{{ row.percent_text }}%</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-light fw-bold">
+                    <td colspan="2">Total</td>
+                    <td>{{ summary.held }}</td>
+                    <td>{{ summary.attended }}</td>
+                    <td>{{ summary.percent_text }}%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h6 class="mt-4 mb-3">Subject percentages</h6>
+    <div class="att-chart">
+        <div class="att-chart-row small text-muted">
+            <span class="att-chart-label">75% target</span>
+            <span class="att-bar-track att-bar-guide"></span>
+            <span class="att-chart-value">75%</span>
+        </div>
+        {% for row in summary.subject_rows %}
+        <div class="att-chart-row">
+            <span class="att-chart-label">{{ row.name }}</span>
+            <span class="att-bar-track">
+                <span class="att-bar-fill {% if row.at_risk %}bg-danger{% else %}bg-success{% endif %}" style="width: {{ row.percent }}%"></span>
+                <span class="att-bar-75"></span>
+            </span>
+            <span class="att-chart-value">{{ row.percent_text }}%</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="custom-card mb-4">
+    <h5 class="mb-1">{{ summary.month_name }}</h5>
+    <p class="text-muted small">Tap a day to see all six periods.</p>
+    <div class="calendar-grid">
+        {% for name in summary.weekday_names %}
+        <div class="calendar-head">{{ name }}</div>
+        {% endfor %}
+        {% for week in summary.calendar_rows %}
+            {% for cell in week %}
+                {% if cell %}
+                    {% if cell.has_classes %}
+                    <a href="/student/attendance?day={{ cell.iso }}" class="calendar-cell cal-{{ cell.colour }}">
+                        <span>{{ cell.day }}</span>
+                        {% if cell.on_leave %}<small>Leave</small>{% endif %}
+                    </a>
+                    {% else %}
+                    <span class="calendar-cell cal-grey"><span>{{ cell.day }}</span></span>
+                    {% endif %}
+                else %}
+                    <span class="calendar-cell cal-empty"></span>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </div>
+    <div class="calendar-legend mt-3">
+        <span><i class="cal-legend cal-green"></i> Present all periods</span>
+        <span><i class="cal-legend cal-amber"></i> Some absent</span>
+        <span><i class="cal-legend cal-red"></i> Absent all day / Leave</span>
+        <span><i class="cal-legend cal-grey"></i> No classes / Sunday</span>
+    </div>
+</div>
+
+{% if selected_date %}
+<div class="custom-card">
+    <h5 class="mb-3">{{ selected_date.strftime('%d %B %Y') }}{% if selected_day and selected_day.on_leave %} · Leave{% endif %}</h5>
+    {% if selected_day %}
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Period</th><th>Subject</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for period in selected_day.periods %}
+                <tr class="{% if period.bad %}table-danger{% endif %}">
+                    <td>{{ period.period }}</td>
+                    <td><strong>{{ period.subject }}</strong><br><small class="text-muted">{{ period.code }}</small></td>
+                    <td>{{ period.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No classes were held on this day.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

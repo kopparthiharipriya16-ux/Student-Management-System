@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}HOD dashboard{% endblock %}
+{% block page_title %}HOD dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ student_count }}</div>
+            <div class="kpi-label">Students in your department</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ section_count }}</div>
+            <div class="kpi-label">Sections</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ mentor_group_count }}</div>
+            <div class="kpi-label">Mentor groups</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="custom-card h-100">
+            <div class="kpi-number">{{ pending_count }}</div>
+            <div class="kpi-label">Pending registrations</div>
+        </div>
+    </div>
+</div>
+
+{% if unassigned_sections %}
+<div class="alert alert-warning">
+    <strong>Create a new mentor group for this section.</strong>
+    {% for row in unassigned_sections %}
+    {{ row.batch_year }} / {{ row.name }}{% if not loop.last %}, {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="custom-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="mb-0">Sections</h5>
+        <a href="/hod/registrations" class="btn btn-primary btn-sm">Review registrations</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Batch</th>
+                    <th>Section</th>
+                    <th>Year / semester</th>
+                    <th>Students</th>
+                    <th>Mentor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in section_rows %}
+                <tr>
+                    <td>{{ row.batch_year }}</td>
+                    <td><strong>{{ row.name }}</strong></td>
+                    <td>Year {{ row.year }} · Sem {{ row.semester }}</td>
+                    <td>{{ row.students }}</td>
+                    <td>{{ row.mentor }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

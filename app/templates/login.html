@@ -1,0 +1,101 @@
+
+{% extends "base_public.html" %}
+
+{% block title %}Login | GIST SMS{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card login-card shadow-lg border-0">
+                <div class="row g-0">
+
+                    <!-- LEFT PANEL -->
+                    <div class="col-md-6 login-left">
+
+                        <div class="login-left-content">
+                            <h1>One login.<br>Your own dashboard.</h1>
+
+                            <p>
+                                Access your college activities through
+                                one secure student management system.
+                            </p>
+
+                            <hr>
+
+                            <p class="mb-1">
+                                New first-year student?
+                                <a href="/register" class="register-link">
+                                    Register here
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT PANEL -->
+                    <div class="col-md-6 login-right">
+
+                        <h2>Welcome back</h2>
+
+                        <p class="text-muted mb-4">
+                            Sign in to continue.
+                        </p>
+
+                        {% if error %}
+                        <div class="alert alert-danger">
+                            {{ error }}
+                        </div>
+                        {% endif %}
+
+                        <form method="post" action="/login">
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    Email or roll number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="username"
+                                    class="form-control form-control-lg"
+                                    placeholder="Enter email or roll number"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control form-control-lg"
+                                    placeholder="Enter password"
+                                    required
+                                >
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-navy btn-lg w-100"
+                            >
+                                Login
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

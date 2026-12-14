@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Mentor dashboard{% endblock %}
+{% block page_title %}Mentor dashboard{% endblock %}
+
+{% block content %}
+{% if group_rows %}
+<div class="row g-3 mb-4">
+    {% for group in group_rows %}
+    <div class="col-lg-6">
+        <div class="custom-card h-100">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h5 class="mb-0">Mentor group {{ group.name }}</h5>
+                <span class="badge bg-primary">{{ group.count }} / {{ group.capacity }}</span>
+            </div>
+            <p class="text-muted mb-2">
+                Section {{ group.section }}{% if group.batch_year %} · {{ group.batch_year }} batch{% endif %}
+            </p>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="width: {{ (group.count * 100 // group.capacity) if group.capacity else 0 }}%"></div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No mentor group is assigned to you yet.</div>
+{% endif %}
+
+<div class="custom-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="mb-0">My students ({{ total_students }})</h5>
+        <button class="btn btn-secondary btn-sm" disabled>Mark attendance (Day 2)</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Roll number</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Group</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in student_rows %}
+                <tr>
+                    <td><strong>{{ student.roll_number }}</strong></td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.phone }}</td>
+                    <td>{{ student.group }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" class="text-muted">No students in your group yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

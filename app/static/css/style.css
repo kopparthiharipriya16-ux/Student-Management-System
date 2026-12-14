@@ -1,0 +1,201 @@
+
+body.public-body {
+    background: #f2f5fa;
+    min-height: 100vh;
+}
+
+.login-card {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.login-left {
+    background: #0B2150;
+    color: white;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+}
+
+.login-left-content {
+    width: 100%;
+}
+
+.login-left h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.login-left p {
+    line-height: 1.7;
+}
+
+.login-image {
+    margin: 25px 0;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.login-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.register-link {
+    color: white;
+    font-weight: 700;
+}
+
+.login-right {
+    padding: 55px 45px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-right h2 {
+    font-weight: 700;
+    color: #0B2150;
+}
+
+.login-right .form-control {
+    border-radius: 8px;
+}
+
+.login-right .btn {
+    background: #0B2150;
+    border-color: #0B2150;
+    border-radius: 8px;
+}
+
+.login-right .btn:hover {
+    background: #173875;
+}
+
+@media (max-width: 767px) {
+    .login-left,
+    .login-right {
+        padding: 30px 24px;
+    }
+
+    .login-left h1 {
+        font-size: 26px;
+    }
+}
+
+/* Registration pages */
+.navy-text {
+    color: #0B2150;
+}
+
+.bg-brand {
+    background: #0B2150;
+}
+
+.btn-navy {
+    background: #0B2150;
+    border-color: #0B2150;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+    background: #173875;
+    border-color: #173875;
+    color: #fff;
+}
+
+.eyebrow {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.register-card {
+    border-radius: 18px;
+}
+
+.register-tabs .nav-link {
+    color: #64748b;
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+}
+
+.register-tabs .nav-link.active {
+    color: #0B2150;
+    border-color: #dee2e6 #dee2e6 #fff;
+}
+
+.review-list dt {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.review-list dd {
+    word-break: break-word;
+}
+
+.success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #e8f5ec;
+    color: #1b7f45;
+    font-size: 32px;
+    line-height: 64px;
+    text-align: center;
+}
+
+.reference-number {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #0B2150;
+}
+
+.status-steps .step-dot {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    line-height: 34px;
+    font-weight: 700;
+    background: #e9eef6;
+    color: #64748b;
+}
+
+.status-steps .step-done .step-dot {
+    background: #0B2150;
+    color: #fff;
+}
+
+.status-steps .step-current .step-dot {
+    background: #173875;
+    color: #fff;
+}
+
+.status-steps .step-upcoming {
+    color: #94a3b8;
+}
+
+@media (max-width: 767px) {
+    .register-tabs .nav-link {
+        font-size: 13px;
+        padding: 8px 6px;
+    }
+
+    .status-steps .fw-semibold {
+        font-size: 13px;
+    }
+}

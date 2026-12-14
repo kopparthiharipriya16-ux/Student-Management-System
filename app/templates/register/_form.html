@@ -1,0 +1,203 @@
+{% if errors %}
+<div class="alert alert-danger" role="alert">
+    <strong>Please fix the following:</strong>
+    <ul class="mb-0 mt-2">
+        {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<ul class="nav nav-tabs register-tabs" id="register-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#step-personal" type="button">1. Personal details</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#step-academic" type="button">2. Academic details</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#step-documents" type="button">3. Documents</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#step-review" type="button">4. Review and submit</button>
+    </li>
+</ul>
+
+<form
+    method="post"
+    enctype="multipart/form-data"
+    action="{{ '/register/edit/' ~ reference_no if edit else '/register' }}"
+    id="register-form"
+    novalidate
+>
+    <div class="tab-content pt-4">
+
+        <!-- 1. Personal details -->
+        <div class="tab-pane fade show active" id="step-personal">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="full_name" class="form-label">Full name</label>
+                    <input type="text" class="form-control" id="full_name" name="full_name" value="{{ values.get('full_name', '') }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="dob" class="form-label">Date of birth</label>
+                    <input type="date" class="form-control" id="dob" name="dob" value="{{ values.get('dob', '') }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select" id="gender" name="gender" required>
+                        <option value="">Select gender</option>
+                        {% for option in ['Male', 'Female', 'Other'] %}
+                        <option value="{{ option }}" {{ 'selected' if values.get('gender') == option }}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone number (10 digits)</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ values.get('phone', '') }}" maxlength="10" pattern="[0-9]{10}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ values.get('email', '') }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="parent_name" class="form-label">Parent or guardian name</label>
+                    <input type="text" class="form-control" id="parent_name" name="parent_name" value="{{ values.get('parent_name', '') }}" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Academic details -->
+        <div class="tab-pane fade" id="step-academic">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="department_id" class="form-label">Branch</label>
+                    <select class="form-select" id="department_id" name="department_id" required>
+                        <option value="">Select branch</option>
+                        {% for department in departments %}
+                        <option value="{{ department.id }}" {{ 'selected' if values.get('department_id') == department.id|string }}>{{ department.name }} ({{ department.code }})</option>
+                        {% endfor %}
+                    </select>
+                    {% if not departments %}<div class="form-text text-danger">No branches are available yet.</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="quota" class="form-label">Quota</label>
+                    <input type="text" class="form-control" id="quota" name="quota" value="{{ values.get('quota', '') }}" placeholder="e.g. General" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="entrance_rank" class="form-label">Entrance rank <span class="text-muted">(optional)</span></label>
+                    <input type="number" class="form-control" id="entrance_rank" name="entrance_rank" value="{{ values.get('entrance_rank', '') }}" min="0">
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <label for="tenth_percent" class="form-label">10th percentage</label>
+                    <input type="number" class="form-control" id="tenth_percent" name="tenth_percent" value="{{ values.get('tenth_percent', '') }}" min="0" max="100" step="0.01" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="inter_percent" class="form-label">Intermediate percentage</label>
+                    <input type="number" class="form-control" id="inter_percent" name="inter_percent" value="{{ values.get('inter_percent', '') }}" min="0" max="100" step="0.01" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Documents -->
+        <div class="tab-pane fade" id="step-documents">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="photo" class="form-label">Photo</label>
+                    <input type="file" class="form-control" id="photo" name="photo" accept=".jpg,.jpeg,.png,.pdf" {{ '' if edit else 'required' }}>
+                    <div class="form-text">JPG, PNG or PDF, up to 2 MB.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="marks_memo" class="form-label">Marks memo</label>
+                    <input type="file" class="form-control" id="marks_memo" name="marks_memo" accept=".jpg,.jpeg,.png,.pdf" {{ '' if edit else 'required' }}>
+                    <div class="form-text">JPG, PNG or PDF, up to 2 MB.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="id_proof" class="form-label">ID proof</label>
+                    <input type="file" class="form-control" id="id_proof" name="id_proof" accept=".jpg,.jpeg,.png,.pdf" {{ '' if edit else 'required' }}>
+                    <div class="form-text">JPG, PNG or PDF, up to 2 MB.</div>
+                </div>
+                {% if edit %}
+                <div class="col-12">
+                    <div class="alert alert-info mb-0">Leave a file empty to keep the document you uploaded earlier.</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- 4. Review and submit -->
+        <div class="tab-pane fade" id="step-review">
+            <h5 class="mb-3">Review your details</h5>
+            <dl class="row review-list">
+                <dt class="col-sm-4">Full name</dt><dd class="col-sm-8" id="review-full_name"></dd>
+                <dt class="col-sm-4">Date of birth</dt><dd class="col-sm-8" id="review-dob"></dd>
+                <dt class="col-sm-4">Gender</dt><dd class="col-sm-8" id="review-gender"></dd>
+                <dt class="col-sm-4">Phone number</dt><dd class="col-sm-8" id="review-phone"></dd>
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8" id="review-email"></dd>
+                <dt class="col-sm-4">Parent or guardian</dt><dd class="col-sm-8" id="review-parent_name"></dd>
+                <dt class="col-sm-4">Branch</dt><dd class="col-sm-8" id="review-department_id"></dd>
+                <dt class="col-sm-4">Quota</dt><dd class="col-sm-8" id="review-quota"></dd>
+                <dt class="col-sm-4">Entrance rank</dt><dd class="col-sm-8" id="review-entrance_rank"></dd>
+                <dt class="col-sm-4">10th percentage</dt><dd class="col-sm-8" id="review-tenth_percent"></dd>
+                <dt class="col-sm-4">Intermediate percentage</dt><dd class="col-sm-8" id="review-inter_percent"></dd>
+            </dl>
+            <p class="text-muted mb-0">Check everything above, then submit your application.</p>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <button type="button" class="btn btn-outline-secondary d-none" id="prev-step">Back</button>
+        <span></span>
+        <div>
+            <button type="button" class="btn btn-navy" id="next-step">Next</button>
+            <button type="submit" class="btn btn-navy d-none" id="submit-btn">{{ 'Resubmit application' if edit else 'Submit application' }}</button>
+        </div>
+    </div>
+</form>
+
+<script>
+(function () {
+    const tabs = Array.from(document.querySelectorAll('#register-tabs button[data-bs-toggle="tab"]'));
+    if (!tabs.length) return;
+
+    const previous = document.getElementById('prev-step');
+    const next = document.getElementById('next-step');
+    const submit = document.getElementById('submit-btn');
+    let current = 0;
+
+    function valueOf(name) {
+        const field = document.querySelector('[name="' + name + '"]');
+        if (!field || !field.value) return '—';
+        if (name === 'department_id') {
+            return field.options[field.selectedIndex] ? field.options[field.selectedIndex].text : '—';
+        }
+        return field.value;
+    }
+
+    function fillReview() {
+        [
+            'full_name', 'dob', 'gender', 'phone', 'email', 'parent_name',
+            'department_id', 'quota', 'entrance_rank', 'tenth_percent', 'inter_percent'
+        ].forEach(function (name) {
+            const cell = document.getElementById('review-' + name);
+            if (cell) cell.textContent = valueOf(name);
+        });
+    }
+
+    function show(index) {
+        current = index;
+        bootstrap.Tab.getOrCreateInstance(tabs[index]).show();
+        previous.classList.toggle('d-none', index === 0);
+        const isLast = index === tabs.length - 1;
+        next.classList.toggle('d-none', isLast);
+        submit.classList.toggle('d-none', !isLast);
+        if (isLast) fillReview();
+    }
+
+    tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { show(index); });
+    });
+    previous.addEventListener('click', function () { show(Math.max(0, current - 1)); });
+    next.addEventListener('click', function () { show(Math.min(tabs.length - 1, current + 1)); });
+})();
+</script>

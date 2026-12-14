@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Application {{ registration.reference_no }}{% endblock %}
+{% block page_title %}Application {{ registration.reference_no }}{% endblock %}
+
+{% block content %}
+<a href="/hod/registrations" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to registrations</a>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="custom-card mb-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+        <div>
+            <h5 class="mb-1">{{ registration.full_name }}</h5>
+            <div class="text-muted">{{ registration.reference_no }} · {{ department.name if department else '—' }}</div>
+        </div>
+        <span class="status-pill status-{{ registration.status.value }}">
+            {{ 'Sent back' if registration.status.value == 'correction' else registration.status.value|capitalize }}
+        </span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Phone</strong><div>{{ registration.phone }}</div></div>
+        <div class="col-md-4"><strong>Email</strong><div>{{ registration.email }}</div></div>
+        <div class="col-md-4"><strong>Date of birth</strong><div>{{ registration.dob }}</div></div>
+        <div class="col-md-4"><strong>Gender</strong><div>{{ registration.gender }}</div></div>
+        <div class="col-md-4"><strong>Parent</strong><div>{{ registration.parent_name }}</div></div>
+        <div class="col-md-4"><strong>Quota</strong><div>{{ registration.quota }}</div></div>
+        <div class="col-md-4"><strong>Entrance rank</strong><div>{{ registration.entrance_rank if registration.entrance_rank is not none else '—' }}</div></div>
+        <div class="col-md-4"><strong>10th %</strong><div>{{ registration.tenth_percent }}</div></div>
+        <div class="col-md-4"><strong>Inter %</strong><div>{{ registration.inter_percent }}</div></div>
+    </div>
+
+    {% if registration.hod_remarks %}
+    <div class="alert alert-warning mt-3 mb-0"><strong>HOD remarks:</strong> {{ registration.hod_remarks }}</div>
+    {% endif %}
+</div>
+
+<div class="custom-card mb-4">
+    <h5 class="mb-3">Documents</h5>
+    <div class="row g-4">
+        <div class="col-md-4 text-center">
+            {% if registration.photo_path %}
+            <img src="{{ registration.photo_path }}" alt="Photo of {{ registration.full_name }}" class="img-fluid rounded border" style="max-height:220px">
+            {% else %}
+            <div class="text-muted">No photo</div>
+            {% endif %}
+            <div class="mt-2"><strong>Photo</strong></div>
+        </div>
+        <div class="col-md-8">
+            <p><strong>Marks memo:</strong>
+                {% if registration.marks_memo_path %}<a href="{{ registration.marks_memo_path }}" target="_blank">Open document</a>{% else %}not uploaded{% endif %}
+            </p>
+            <p><strong>ID proof:</strong>
+                {% if registration.id_proof_path %}<a href="{{ registration.id_proof_path }}" target="_blank">Open document</a>{% else %}not uploaded{% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="custom-card">
+    <h5 class="mb-3">Decision</h5>
+
+    {% if registration.status.value == 'pending' %}
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <form method="post" action="/hod/registrations/{{ registration.id }}/approve">
+                <button type="submit" class="btn btn-success w-100">Approve and create student</button>
+                <div class="form-text">Creates the login and roll number.</div>
+            </form>
+        </div>
+        <div class="col-lg-4">
+            <form method="post" action="/hod/registrations/{{ registration.id }}/reject">
+                <label class="form-label">Remarks</label>
+                <textarea name="remarks" class="form-control mb-2" rows="3" required placeholder="Why is this rejected?"></textarea>
+                <button type="submit" class="btn btn-danger w-100">Reject</button>
+            </form>
+        </div>
+        <div class="col-lg-4">
+            <form method="post" action="/hod/registrations/{{ registration.id }}/correction">
+                <label class="form-label">Remarks</label>
+                <textarea name="remarks" class="form-control mb-2" rows="3" required placeholder="What should the student fix?"></textarea>
+                <button type="submit" class="btn btn-warning w-100">Send back for correction</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">
+        This application was already decided ({{ registration.status.value }}). No further action is available.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

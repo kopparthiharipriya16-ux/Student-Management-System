@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Trainer dashboard{% endblock %}
+{% block page_title %}External Trainer dashboard{% endblock %}
+
+{% block content %}
+<div class="custom-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="mb-0">My teaching assignments</h5>
+        <button class="btn btn-secondary btn-sm" disabled>Enter marks (Day 3)</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Section</th>
+                    <th>Students</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in assignments %}
+                <tr>
+                    <td><strong>{{ item.subject }}</strong>{% if item.code %}<br><small class="text-muted">{{ item.code }}</small>{% endif %}</td>
+                    <td>{{ item.section }}</td>
+                    <td>{{ item.students }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="text-muted">No teaching assignments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
